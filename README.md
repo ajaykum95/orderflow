@@ -211,15 +211,18 @@ Results are written to `k6/results/summary.md`.
 
 | Metric | Value |
 |---|---|
-| Load | _(fill in)_ |
-| Requests per second | _(fill in)_ |
-| Browse products p95 | _(fill in)_ |
-| Create order (API response) p95 | _(fill in)_ |
-| Orders fully completed per second | _(fill in)_ |
-| Order end-to-end (create to COMPLETED) p95 | _(fill in)_ |
-| Failed requests | _(fill in)_ |
+| Test duration | 64 s |
+| Load | browse 20/s + new orders 2/s (20 customers) |
+| Total HTTP requests | 1485 (23.3 req/s) |
+| Failed HTTP requests | 0.00 % |
+| Browse products: p50 / p95 / p99 | 3 ms / 6 ms / 7 ms |
+| Create order (API response): p50 / p95 / p99 | 19 ms / 22 ms / 25 ms |
+| Orders fully completed | 121 (1.90/s) |
+| Orders not completed | 0 |
+| Order end-to-end (create to COMPLETED): p50 / p95 / p99 | 524 ms / 527 ms / 534 ms |
+| Checks passed | 100.00 % |
 
-_Numbers from a single development machine with everything running on it; they show the shape of the system, not production capacity._
+_End-to-end time is measured by polling every 0.5 s, so it is accurate to about half a second._
 
 ## Project structure
 

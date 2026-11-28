@@ -38,7 +38,18 @@ class ApiDocsIT extends IntegrationTestBase {
                 assertThat(p.get("required").asBoolean()).isTrue();
             }
         }
-        assertThat(found).as("POST /api/orders supports the Idempotency-Key header").isTrue();
+        assertThat(found).as("POST /api/orders में Idempotency-Key header दर्ज है").isTrue();
+    }
+
+    @Test
+    void invoicePdfIsDocumentedAsADownloadableBinaryFile() throws Exception {
+        JsonNode docs = json(mvc.perform(get("/v3/api-docs")).andExpect(status().isOk()).andReturn());
+
+        JsonNode schema = docs.at("/paths/~1api~1orders~1{orderId}~1invoice~1pdf/get/responses/200/content/application~1pdf/schema");
+
+        assertThat(schema.isMissingNode()).as("application/pdf वाला जवाब दर्ज है").isFalse();
+        assertThat(schema.get("type").asText()).isEqualTo("string");
+        assertThat(schema.get("format").asText()).isEqualTo("binary");
     }
 
     @Test

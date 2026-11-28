@@ -39,7 +39,6 @@ public class OrderServiceImpl implements OrderService {
         this.auditService = auditService;
     }
 
-    // जानबूझकर @Transactional नहीं: order पहले पक्का save (commit) हो, तभी workflow चालू हो
     @Override
     public CreateResult create(String email, String key, CreateOrderRequest request) {
 

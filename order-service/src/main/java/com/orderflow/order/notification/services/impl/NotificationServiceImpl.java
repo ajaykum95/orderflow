@@ -63,8 +63,8 @@ public class NotificationServiceImpl implements NotificationService {
             throw new IllegalStateException("Confirmation is only sent for paid orders; order status is currently " + order.getStatus());
         }
 
-        InvoiceResponse invoice = null;
-        PdfFile pdf = null;
+        InvoiceResponse invoice;
+        PdfFile pdf;
         try {
             invoice = invoices.getByOrder(orderId, order.getCustomerEmail(), false);
             pdf = invoices.getPdf(orderId, order.getCustomerEmail(), false);
